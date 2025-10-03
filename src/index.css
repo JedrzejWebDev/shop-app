@@ -1,0 +1,14 @@
+.theme-toggle-btn,
+.theme-toggle-btn:focus,
+.theme-toggle-btn:focus-visible,
+.theme-toggle-btn:active,
+.theme-toggle-btn:visited,
+.page-link,
+.page-link:focus,
+.page-link:focus-visible,
+.page-link:active,
+.page-link:visited {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
