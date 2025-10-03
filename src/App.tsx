@@ -7,7 +7,7 @@ const CartPage = lazy(() => import("./pages/CartPage"));
 
 function App() {
   return (
-    <Router>
+    <Router basename="/shop-app/">
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
