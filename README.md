@@ -1,69 +1,29 @@
-# React + TypeScript + Vite
+🧩 Struktura projektu:
+public/images - zdjęcia produktów możliwych do kupienia w formacie jpg
+src/components/CartIcon.tsx - ikonka koszyka umożliwiająca przełączenie się na stronę z produktami które tam dodaliśmy
+src/components/CartItem.tsx - zawiera produkt i jego dane umieszczone w koszyku
+src/components/CartList.tsx - nadrzędny komponent dla CartItem.tsx który używa metody map
+src/components/CartSummary.tsx - podsumowanie koszyka. Posiada łączną kwotę produktów oraz przyciski z przejściem do płatności lub kontynuowania zakupów
+src/components/Navbar.tsx - pasek nawigacyjny który na stronie głównej ma przycisk do przełączania się pomiędzy trybem ciemnym i jasnym a także ikonkę koszyka natomiast na stronie koszyka tylko button do zmiany jasności strony
+src/components/Pagination.tsx - numerowana paginacja dla strony głównej produktów zawierająca również przyciski wstecz i do przodu
+src/components/ProductItem.tsx - produkt i jego dane na stronie głównej z możliwością dodania do koszyka
+src/components/ProductList.tsx - nadrzędny komponent dla ProductItem.tsx używający metody map
+src/components/SearchBar.tsx - pole tekstowe dla wyszukiwania produktów na stronie głównej
+src/pages/CartPage.tsx - strona koszyka z napisem "Koszyk jest pusty." i buttonem "Wróć do zakupów" albo listą dodanych produktów wraz z ich informacjami oraz łączną kwotą. Wykorzystuje komponenty takie jak CartList oraz CartSummary
+src/pages/HomePage.tsx - strona główna zawierająca produkty sklepu oraz paginacje a także wyszukiwarke tych produktów. Wykorzystuje komponenty SearchBar, ProductList i Pagination
+src/store/basketSlice.ts - struktura stanu koszyka z logiką dodawania i usuwania produktów
+src/store/themeSlice.ts - stan aktualnego motywu z możliwością przełączania się pomiędzy trybami jasny / ciemny
+src/store/store.ts - łączy wszystkie slice'y (basketSlice, themeSlice) w jeden wspólny stan. Eksportuje również RootState czyli typ reprezentujący cały stan aplikacji oraz AppDispatch a więc typ dispatcha używanego w komponentach
+src/types/Product.ts - typowanie dla produktu (identyfikator, nazwa, cena i zdjęcie)
+src/App.tsx - odpowiada za konfigurację routingu (react-router-dom), renderowanie głównego layoutu (Navbar + strony), dynamiczne ładowanie podstrony (React.lazy i Suspense dla CartPage) i obsługę ścieżek / (strona główna oraz /cart (koszyk)
+src/index.css - wyłączeniu zarysu, cienia i obramowania dla elementów na stronie
+src/main.tsx - punkt startowy aplikacji. Odpowiada za import stylów (Bootstrap, index.css), inicjalizację React DOM (createRoot), podłączenie globalnego stanu aplikacji przez Provider, renderowanie głównego komponentu App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🛠️ Technologie:
+redux, bootstrap, react-icons, react-router-dom
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+⚙️ Instalacja i uruchomienie:
+git clone https://github.com/JedrzejWebDev/shop-app.git
+cd shop-app
+npm install
+npm run dev
