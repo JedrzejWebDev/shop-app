@@ -22,7 +22,7 @@ src/main.tsx - punkt startowy aplikacji. Odpowiada za import stylów (Bootstrap,
 🛠️ Technologie:  
 redux, bootstrap, react-icons, react-router-dom
 
-⚙️ Instalacja i uruchomienie:
+⚙️ Instalacja i uruchomienie:  
 Przed przystąpieniem do wykonywania komend należy mieć zainstalowane git oraz node.js + npm  
 git clone https://github.com/JedrzejWebDev/shop-app.git  
 cd shop-app  
