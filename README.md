@@ -1,3 +1,5 @@
+https://jedrzejwebdev.github.io/shop-app/
+
 ## 🧩 Struktura projektu:  
 **public/images** - zdjęcia produktów możliwych do kupienia w formacie jpg  
 **src/components/CartIcon.tsx** - ikonka koszyka umożliwiająca przełączenie się na stronę z produktami, które tam dodaliśmy  
